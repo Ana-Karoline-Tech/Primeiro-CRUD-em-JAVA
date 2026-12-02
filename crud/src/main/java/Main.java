@@ -1,3 +1,4 @@
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
@@ -9,6 +10,9 @@ public class Main {
             System.out.println("\n=== MENU ===");
             System.out.println("1 - CRIAR PRODUTO");
             System.out.println("2 - BUSCAR PRODUTO PELO ID");
+            System.out.println("3 - LISTAR PRODUTOS");
+            System.out.println("4 - ATUALIZAR PRODUTO");
+            System.out.println("5 - DELETAR PRODUTO");
 
             System.out.println("Escolha uma das opções: ");
             int opcao = sc.nextInt();
@@ -34,8 +38,41 @@ public class Main {
                     System.out.println("Produto: " + produto.getNome() + " R$" + produto.getPreco());
 
                 }
+                case 3 -> {
+                    List<Produto> lista = service.listarTodos();
 
-                default -> System.out.println("Opção inválida");
+                    if (lista.isEmpty()) {
+                        System.out.println("Lista vazia");
+                    } else {
+                        for (Produto p : lista){
+                            System.out.println(p.getId() + " | " + p.getNome() + " | R$" + p.getPreco());
+                        }
+                    }
+                }
+
+            case 4 -> {
+                System.out.print("ID: ");
+                int id = sc.nextInt();
+                sc.nextLine();
+
+                System.out.print("Nome:");
+                String nome = sc.nextLine();
+
+                System.out.print("Preço:");
+                double preco = sc.nextDouble();
+
+                boolean ok = service.atualizar(id, nome, preco);
+                System.out.println(ok ? "ATUALIZADO" : "Produto não encontrado");
+            }
+            case 5 -> {
+                System.out.print("ID: ");
+                int id = sc.nextInt();
+
+                service.deletar(id);
+
+            }
+
+            default -> System.out.println("Opção inválida");
             }
         }
     }

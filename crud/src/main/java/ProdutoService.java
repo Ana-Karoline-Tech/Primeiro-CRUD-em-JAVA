@@ -22,6 +22,10 @@ public class ProdutoService {
         return null;
     }
 
+    public List<Produto> listarTodos(){
+        return produtos;
+    }
+
     public boolean atualizar(int id, String nome, double preco ){
         Produto produto = buscarPorId(id);
         if (produto != null){
@@ -37,6 +41,7 @@ public class ProdutoService {
         if(produto != null){
             produtos.remove(produto);
             System.out.println("PRODUTO REMOVIDO");
+            return;
         }
         System.out.println("PRODUTO NÃO ENCONTRADO");
     }
